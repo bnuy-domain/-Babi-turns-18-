@@ -22,7 +22,7 @@
   <h1>LEVEL 18: DEAL WITH DIDDY</h1>
   <p><b>TAP</b> to jump! Grab <b>BOOSTS</b> & the <b>SWORD</b> to kill diddy..and reach didi?!</p>
   <div id="game-container">
-    <video src="https://files.catbox.moe/ckebkw.mov" autoplay loop muted playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none;"></video>
+    <video id="bg-vid" src="https://files.catbox.moe/ckebkw.mov" autoplay loop muted playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none;"></video>
     <canvas id="game" width="800" height="300"></canvas>
     <div id="overlay">
       <h2 id="overlay-title">Ready to expire?</h2>
@@ -89,6 +89,8 @@ loadImg('https://i.postimg.cc/BLY62C0M/IMG-2180.png'),
 
   function resetGame(e) {
     if (e) e.stopPropagation();
+   const bgVid = document.getElementById('bg-vid');
+if (bgVid) bgVid.play().catch(() => {});
     try {
       bossSound.muted = true;
       bossSound.play().then(() => { bossSound.pause(); bossSound.currentTime = 0; bossSound.muted = false; }).catch(() => { bossSound.muted = false; });
